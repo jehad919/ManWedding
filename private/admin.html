@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ردود الحضور · قسم الرجال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* theme */
+:root{--bg:#2a1b14;--card:#34241b;--ink:#f4eadb;--muted:#bfa98e;--accent:#c8a566;--on-accent:#2a1b14;--gold:#c8a566;--line:rgba(200,165,102,.28);--field:rgba(255,255,255,.06);--yes:#b5cf9b;--yes-bg:rgba(169,196,143,.15);--no:#e7a493;--no-bg:rgba(224,154,138,.13);--tint:rgba(200,165,102,.1);color-scheme:dark}
+/* layout (same in both sites) */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:1.4rem 1rem 4rem}
+button,input{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between;margin-bottom:1.4rem}
+.brand{display:flex;align-items:center;gap:.8rem}
+.seal{width:54px;height:48px;flex:none;background:url(/assets/seal.webp) center/contain no-repeat}
+h1{font:700 1.8rem/1.3 'Aref Ruqaa',serif;color:var(--accent);margin:0}
+.sub{color:var(--muted);font-size:.9rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.actions form{margin:0}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem 1.1rem;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);text-decoration:none;cursor:pointer;font-size:.92rem}
+.btn.f{background:var(--accent);color:var(--on-accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.4rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.stat b{display:block;font-size:2rem;line-height:1.2;font-weight:600}
+.stat span{color:var(--muted);font-size:.88rem}
+.stat.main{border-color:var(--accent);background:var(--tint)}
+.stat.main b{color:var(--accent)}
+.tabs{display:flex;gap:.4rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.tab{padding:.6rem 1.1rem;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.tools input{flex:1;min-width:200px;padding:.55rem .8rem;background:var(--field);border:1px solid var(--line);border-radius:10px}
+.tools input:focus{outline:2px solid var(--accent);border-color:transparent}
+.chips{display:flex;gap:.4rem}
+.chip{padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.88rem}
+.chip[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.7rem .9rem;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.85rem;font-weight:600;color:var(--muted);background:var(--tint)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:center;font-weight:600}
+th.num{text-align:center}
+td.note{max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+td.date{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.name{font-weight:600;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:.1rem .7rem;border-radius:999px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.badge.yes{background:var(--yes-bg);color:var(--yes)}
+.badge.no{background:var(--no-bg);color:var(--no)}
+.del{border:1px solid transparent;background:none;color:var(--muted);border-radius:999px;padding:.15rem .7rem;cursor:pointer;font-size:.85rem;white-space:nowrap}
+.del:hover{border-color:var(--line)}
+.del.sure{border-color:var(--no);color:var(--no);font-weight:600}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.msg q{display:block;font-size:1.05rem;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;quotes:none}
+.msg footer{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.6rem;margin-top:auto;font-size:.88rem}
+.msg footer .name{flex:1}
+.msg footer time{color:var(--muted);font-size:.8rem}
+.empty{padding:2.5rem 1rem;text-align:center;color:var(--muted)}
+#status{min-height:1.4rem;color:var(--muted);font-size:.85rem;margin-top:.8rem;text-align:center}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .card{background:none;border:0}
+  table,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;padding:.4rem .2rem}
+  td{border:0;padding:.25rem .9rem;display:flex;gap:.8rem}
+  td:before{content:attr(data-label);flex:none;width:5.5rem;color:var(--muted);font-size:.82rem}
+  td.num{text-align:start}
+  td.note{max-width:none}
+  td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="seal" role="img" aria-label="ختم"></div>
+      <div><h1>ردود الحضور</h1><div class="sub">قسم الرجال · زفاف جهاد · 25 · 12 · 2026</div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="refresh" type="button">↻ تحديث</button>
+      <a class="btn" href="/admin/export.csv">⬇ تصدير CSV</a>
+      <form method="post" action="/admin/logout"><button class="btn f" type="submit">خروج</button></form>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="ملخص">
+    <div class="stat main"><b id="sGuests">–</b><span>إجمالي الحضور المتوقع</span></div>
+    <div class="stat"><b id="sYes">–</b><span>ردود بالحضور</span></div>
+    <div class="stat"><b id="sNo">–</b><span>اعتذارات</span></div>
+    <div class="stat"><b id="sMsgs">–</b><span>رسائل للعروسين</span></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabR" aria-selected="true" aria-controls="viewR">الردود (<span id="nR">0</span>)</button>
+    <button class="tab" role="tab" id="tabM" aria-selected="false" aria-controls="viewM">رسائل الضيوف (<span id="nM">0</span>)</button>
+  </div>
+
+  <section id="viewR" role="tabpanel" aria-labelledby="tabR">
+    <div class="tools">
+      <input id="search" type="search" placeholder="ابحث بالاسم أو الرسالة…" aria-label="بحث">
+      <div class="chips" role="group" aria-label="تصفية">
+        <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-f="yes" aria-pressed="false">الحضور</button>
+        <button class="chip" data-f="no" aria-pressed="false">المعتذرون</button>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>الاسم</th><th>الحضور</th><th class="num">العدد</th><th>رسالة للعروسين</th><th>التاريخ</th><th><span hidden>حذف</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="emptyR" hidden>لا توجد ردود مطابقة.</div>
+    </div>
+  </section>
+
+  <section id="viewM" role="tabpanel" aria-labelledby="tabM" hidden>
+    <div class="msgs" id="msgs"></div>
+    <div class="empty" id="emptyM" hidden>لم تصل أي رسائل بعد.</div>
+  </section>
+
+  <div id="status" role="status"></div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var data=[],filter='all',query='';
+  var fmt=new Intl.DateTimeFormat('ar-SA-u-nu-latn-ca-gregory',{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  function when(iso){var d=new Date(iso);return isNaN(d)?'':fmt.format(d)}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function badge(r){return el('span','badge '+(r.attending?'yes':'no'),r.attending?'بكل سرور':'أعتذر')}
+
+  function delButton(r){
+    var b=el('button','del','حذف'),t;b.type='button';b.setAttribute('aria-label','حذف رد '+r.name);
+    b.onclick=function(){
+      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='تأكيد الحذف؟';t=setTimeout(function(){b.classList.remove('sure');b.textContent='حذف'},3500);return}
+      clearTimeout(t);b.disabled=true;
+      api('/api/admin/rsvps/'+r.id,{method:'DELETE'}).then(function(){status('تم حذف رد '+r.name);load()}).catch(function(){b.disabled=false;status('تعذّر الحذف، حاول مرة أخرى.')});
+    };
+    return b;
+  }
+
+  function render(){
+    var s=query.toLowerCase();
+    var list=data.filter(function(r){
+      if(filter==='yes'&&!r.attending)return false;
+      if(filter==='no'&&r.attending)return false;
+      return !s||r.name.toLowerCase().indexOf(s)>-1||r.note.toLowerCase().indexOf(s)>-1;
+    });
+    var tb=$('rows');tb.textContent='';
+    list.forEach(function(r){
+      var tr=document.createElement('tr');
+      function td(label,cls,child){var c=el('td',cls);c.setAttribute('data-label',label);if(child!=null){if(typeof child==='string')c.textContent=child;else c.appendChild(child)}tr.appendChild(c)}
+      td('الاسم','name',r.name);
+      td('الحضور','',badge(r));
+      td('العدد','num',String(r.guests));
+      td('الرسالة','note',r.note);
+      td('التاريخ','date',when(r.created_at));
+      td('','',delButton(r));
+      tb.appendChild(tr);
+    });
+    $('emptyR').hidden=list.length>0;
+
+    var withNote=data.filter(function(r){return r.note});
+    var box=$('msgs');box.textContent='';
+    withNote.forEach(function(r){
+      var c=el('article','msg');
+      c.appendChild(el('q','',r.note));
+      var f=el('footer');f.appendChild(el('span','name',r.name));f.appendChild(badge(r));
+      var t=el('time','',when(r.created_at));t.dateTime=r.created_at;f.appendChild(t);
+      c.appendChild(f);box.appendChild(c);
+    });
+    $('emptyM').hidden=withNote.length>0;
+    $('nR').textContent=data.length;$('nM').textContent=withNote.length;
+  }
+
+  function api(url,opt){
+    return fetch(url,Object.assign({credentials:'same-origin',headers:{Accept:'application/json'}},opt)).then(function(r){
+      if(r.status===401){location.href='/admin/login';throw new Error('auth')}
+      if(!r.ok)throw new Error(r.status);return r.json();
+    });
+  }
+  var stTimer;
+  function status(t){$('status').textContent=t;clearTimeout(stTimer);stTimer=setTimeout(function(){$('status').textContent=''},4000)}
+
+  function load(){
+    return api('/api/admin/rsvps').then(function(d){
+      data=d.rows;var s=d.stats;
+      $('sGuests').textContent=s.guests;$('sYes').textContent=s.attending;$('sNo').textContent=s.declined;$('sMsgs').textContent=s.messages;
+      render();
+    }).catch(function(e){if(e.message!=='auth')status('تعذّر تحميل البيانات.')});
+  }
+
+  $('refresh').onclick=function(){load().then(function(){status('تم التحديث')})};
+  $('search').oninput=function(){query=this.value.trim();render()};
+  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){
+    filter=c.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});render();
+  }});
+  function show(m){
+    $('tabR').setAttribute('aria-selected',!m);$('tabM').setAttribute('aria-selected',m);
+    $('viewR').hidden=m;$('viewM').hidden=!m;
+  }
+  $('tabR').onclick=function(){show(false)};$('tabM').onclick=function(){show(true)};
+
+  load();
+  setInterval(function(){if(!document.hidden)load()},60000);
+})();
+</script>
+</body>
+</html>

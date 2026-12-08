@@ -169,7 +169,7 @@ footer{padding:3rem 1.4rem 4rem;color:var(--mut)}
     var name=$('name').value.trim();if(!name)return;var yes=document.querySelector('input[name=att]:checked').value==='yes';
     $('send').disabled=true;$('msg').textContent='جارٍ الإرسال…';
     post('/api/rsvp',{name:name,attending:yes,guests:yes?gc:0,note:$('note').value.trim(),group:'men'}).then(function(){
-      $('msg').textContent=yes?'شكراً '+name+'! نسعد بحضورك ♥':'شكراً '+name+'، سنفتقدك ♥';$('form').reset();gc=1;$('gc').textContent=1;
+      $('msg').textContent='تم الإرسال ♥';location.href='/thanks?'+new URLSearchParams({n:name,a:yes?1:0,g:yes?gc:0});
     }).catch(function(){$('send').disabled=false;$('msg').textContent='حدث خطأ، يرجى المحاولة مرة أخرى.'})});
 })();
 </script>
