@@ -14,6 +14,8 @@ design in both repositories (WomenWedding and ManWedding); each site keeps its o
 ## Files
 - `index.html`, `thanks.html`, `music.mp3`, `assets/` – public (only these are served)
 - `private/login.html`, `private/admin.html` – admin pages, served by `server.js` only
+- `share.json`, `assets/og.jpg` – title, text and 1200×630 picture of the WhatsApp link preview;
+  `server.js` adds the tags to the invitation, so `index.html` can be replaced freely
 - `server.js` – API, sessions, SQLite (`rsvps` table is created automatically)
 
 ## Environment variables

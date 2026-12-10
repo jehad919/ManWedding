@@ -76,7 +76,43 @@ function limiter(max, windowMs) {
 
 // ---------- public pages ----------
 const page = (file) => (req, res) => res.sendFile(path.join(ROOT, file));
-app.get('/', page('index.html'));
+
+// Link preview (WhatsApp etc.). The tags are added to index.html here rather than written in
+// the file, so they survive design uploads and always carry the address the guest opened:
+// og:image must be an absolute URL. The texts and image are in share.json.
+const share = require('./share.json');
+const shareImage = share.image + '?v=' + crypto.createHash('sha256')
+  .update(fs.readFileSync(path.join(ROOT, share.image))).digest('hex').slice(0, 8);
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function shareTags(req) {
+  const origin = `${req.protocol}://${req.get('host')}`;
+  const tag = (key, name, value) => `<meta ${key}="${name}" content="${escapeHtml(value)}">`;
+  return [
+    tag('name', 'description', share.description),
+    tag('property', 'og:type', 'website'),
+    tag('property', 'og:locale', 'ar_SA'),
+    tag('property', 'og:site_name', share.siteName),
+    tag('property', 'og:title', share.title),
+    tag('property', 'og:description', share.description),
+    tag('property', 'og:url', origin + '/'),
+    tag('property', 'og:image', origin + shareImage),
+    tag('property', 'og:image:type', 'image/jpeg'),
+    tag('property', 'og:image:width', 1200),
+    tag('property', 'og:image:height', 630),
+    tag('property', 'og:image:alt', share.imageAlt),
+    tag('name', 'twitter:card', 'summary_large_image'),
+  ].join('\n');
+}
+
+app.get('/', (req, res, next) => {
+  fs.readFile(path.join(ROOT, 'index.html'), 'utf8', (err, html) => {
+    if (err) return next(err);
+    // Right after the charset: previews only read the start of the page, and the design
+    // embeds its images in the <style> that follows.
+    res.type('html').send(html.replace(/<meta charset=[^>]*>/i, (m) => `${m}\n${shareTags(req)}`));
+  });
+});
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
 app.get(['/thanks', '/thanks.html'], page('thanks.html'));
 app.get('/music.mp3', page('music.mp3'));
