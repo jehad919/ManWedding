@@ -27,8 +27,12 @@ design in both repositories (WomenWedding and ManWedding); each site keeps its o
 
 ## Run locally
     npm install
-    ADMIN_PASSWORD=secret npm start
-    # http://localhost:3000  ·  http://localhost:3000/admin  (admin / secret)
+    cp .env.example .env     # then set ADMIN_PASSWORD in .env
+    npm run dev
+    # http://localhost:3001  ·  http://localhost:3001/admin
+
+`npm run dev` loads `.env` with Node's built-in `--env-file` (no dotenv package) and restarts
+when the code changes. `npm start` does not read `.env`; Render passes the variables itself.
 
 ## Deploy on Render
 SQLite is a file, so the service needs a **persistent disk**; without one every deploy
