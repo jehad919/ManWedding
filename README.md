@@ -28,11 +28,11 @@ design in both repositories (WomenWedding and ManWedding); each site keeps its o
 ## Run locally
     npm install
     cp .env.example .env     # then set ADMIN_PASSWORD in .env
-    npm run dev
+    npm start                # or: npm run dev, which restarts when the code changes
     # http://localhost:3001  ·  http://localhost:3001/admin
 
-`npm run dev` loads `.env` with Node's built-in `--env-file` (no dotenv package) and restarts
-when the code changes. `npm start` does not read `.env`; Render passes the variables itself.
+`server.js` loads `.env` with the `dotenv` package. Variables that are already set take priority,
+and the file is optional, so on Render the dashboard settings are used.
 
 ## Deploy on Render
 SQLite is a file, so the service needs a **persistent disk**; without one every deploy

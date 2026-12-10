@@ -1,7 +1,9 @@
 // Wedding invitation + RSVP server.
 // Same file in both repositories (WomenWedding, ManWedding); each deployment keeps its own database.
-const express = require('express');
 const path = require('path');
+// Local settings from .env, if there is one; variables already set (e.g. by Render) win.
+require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
+const express = require('express');
 const fs = require('fs');
 const crypto = require('crypto');
 const Database = require('better-sqlite3');
