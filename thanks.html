@@ -3,39 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <title>شكراً لكم · زفاف جهاد</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#2a1b14;--bg2:#34241b;--paper:#efe4d1;--ink:#4a3425;--gold:#c8a566;--gold2:#e8d3a0;--cream:#f4eadb;--mut:#bfa98e;--line:rgba(200,165,102,.4);color-scheme:dark}
+:root{--bg:#f2ead7;--paper:#faf6ea;--ink:#3c3a2a;--green:#46702f;--gold:#b58b36;--mut:#7a735b;--line:rgba(110,95,50,.32);color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 30%,#40291d,#231510);color:var(--cream);font:18px/1.9 Cairo,Tahoma,sans-serif;text-align:center;overflow-x:hidden}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:20px/1.9 'Amiri',serif;text-align:center;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/assets/dome.jpg) center/cover no-repeat;opacity:.3}
 .im{background-repeat:no-repeat;background-size:contain;background-position:center}
-.villa{position:fixed;left:0;right:0;bottom:0;height:55%;opacity:.12;background-image:url(/assets/villa.webp);pointer-events:none}
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:4rem 1.4rem 3rem;animation:up .9s ease both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
-.seal{width:96px;height:86px;margin:0 auto .5rem;background-image:url(/assets/seal.webp);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.mono{font-size:1rem;color:var(--mut)}
-h1{font:700 clamp(2.6rem,11vw,3.4rem)/1.25 'Aref Ruqaa',serif;color:var(--gold2);margin:.1rem 0}
-#name{font-size:1.5rem;font-weight:600;margin:0;color:var(--cream)}
-#lead{color:var(--mut);font-size:1.12rem;margin:.6rem auto 0;max-width:430px}
-.gl{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem auto;max-width:260px}
-.card{background:linear-gradient(#f1e7d5,#e9dcc3);color:var(--ink);border-radius:14px;padding:1.3rem 1.2rem;margin:0 auto;max-width:400px;box-shadow:0 16px 34px rgba(0,0,0,.45)}
-.card .mono{color:#8c765c}
-.card .d{font:700 1.7rem/1.4 'Aref Ruqaa',serif;color:#8a6a3a}
-.card .g{display:inline-block;margin-top:.7rem;padding:.15rem 1rem;border-radius:999px;background:#8a6a3a;color:#fff;font-weight:600;font-size:.95rem}
-.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
-.btn{display:inline-block;padding:.65rem 1.7rem;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:1rem;text-decoration:none;cursor:pointer}
-.btn.f{background:var(--gold);color:#2a1b14;font-weight:600}
-.orn{color:var(--gold);font:700 clamp(1.8rem,7vw,2.2rem) 'Aref Ruqaa',serif;margin:2rem 0 .3rem}
+.seal{width:92px;height:92px;margin:0 auto .5rem;background-image:url(/assets/seal.webp);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.mono{font-size:1.1rem;color:#5d573f}
+h1{font:700 clamp(2.8rem,12vw,3.6rem)/1.35 'Amiri',serif;color:var(--green);margin:0}
+#name{font-size:1.7rem;font-weight:700;line-height:1.6;margin:0}
+#lead{font-size:1.2rem;margin:.4rem auto 0;max-width:430px}
+.gl{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.3rem auto;max-width:260px}
+.card{background:rgba(250,246,234,.78);border:1px solid rgba(70,112,47,.4);border-radius:14px;padding:1.2rem;margin:0 auto;max-width:400px;box-shadow:0 6px 24px rgba(60,58,42,.08)}
+.card .d{font-size:1.8rem;font-weight:700;line-height:1.6;color:var(--green)}
+.card .g{display:inline-block;margin-top:.7rem;padding:0 1.1rem;border-radius:999px;background:var(--green);color:#fbf6e8;font-weight:700;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.2rem}
+.btn{display:inline-block;padding:.5rem 1.7rem;border-radius:999px;border:1px solid var(--green);background:rgba(250,246,234,.75);color:var(--green);font-size:1.1rem;text-decoration:none;cursor:pointer}
+.btn.f{background:var(--green);color:#fbf6e8;font-weight:700}
+.orn{color:var(--green);font:700 clamp(1.7rem,7vw,2.1rem) 'Amiri',serif;margin:1.8rem 0 .2rem}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="im villa"></div>
 <main>
   <div class="im seal" role="img" aria-label="ختم"></div>
   <div class="mono">تم استلام ردّكم</div>
@@ -48,7 +46,7 @@ h1{font:700 clamp(2.6rem,11vw,3.4rem)/1.25 'Aref Ruqaa',serif;color:var(--gold2)
     <div class="card">
       <div class="mono">نلقاكم إن شاء الله</div>
       <div class="d">الجمعة، 25 ديسمبر 2026</div>
-      <div>الزفة 9:00 م · العشاء 11:00 م</div>
+      <div>الزفة 9:00 م</div>
       <div><b>قاعة مون لايف</b></div>
       <div class="mono">خالد بن خالد بن عقبة، الدفاع، المدينة المنورة</div>
       <div class="g" id="guests" hidden></div>
@@ -84,7 +82,7 @@ h1{font:700 clamp(2.6rem,11vw,3.4rem)/1.25 'Aref Ruqaa',serif;color:var(--gold2)
     var c=$('confetti'),x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),t0=Date.now();
     function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
     size();addEventListener('resize',size);
-    var cols=['#c8a566','#e8d3a0','#f4eadb','#8a6a3a','#bfa98e'],ps=[];
+    var cols=['#b58b36','#d9bd7a','#46702f','#8fae78','#faf6ea'],ps=[];
     for(var i=0;i<70;i++)ps.push({x:Math.random()*W,y:-Math.random()*H-10,w:5+Math.random()*6,h:8+Math.random()*9,vy:1+Math.random()*1.6,vx:(Math.random()-.5)*.6,r:Math.random()*6.28,vr:(Math.random()-.5)*.08,ph:Math.random()*6.28,col:cols[Math.random()*cols.length|0]});
     (function frame(){
       x.clearRect(0,0,W,H);var alive=0;

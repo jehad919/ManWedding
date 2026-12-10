@@ -180,7 +180,7 @@ app.get('/admin/export.csv', requireAdmin, (req, res) => {
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // keep spreadsheet apps from running formulas
     return '"' + s.replace(/"/g, '""') + '"';
   };
-  const lines = [['الاسم الكامل', 'الحضور', 'عدد الحضور', 'رسالة للعروسين', 'التاريخ'].map(esc).join(',')];
+  const lines = [['الاسم الكامل', 'الحضور', 'عدد الحضور', 'الرسالة', 'التاريخ'].map(esc).join(',')];
   for (const r of q.all.all()) {
     lines.push([r.name, r.attending ? 'بكل سرور' : 'أعتذر عن الحضور', r.guests, r.note, r.created_at].map(esc).join(','));
   }
